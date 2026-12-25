@@ -1,0 +1,33 @@
+﻿Part,Material_or_allowance,Mass_g,CoG_X_mm,CoG_Y_mm,CoG_Z_mm
+UR3e_Adapter_63,Al 6061,60.79,-0.0,0.0,3.89
+Crossbeam,Al 6061,136.99,-0.02,0.02,10.5
+Screw_pulley,Al 6061,1.53,27.0,0.0,29.0
+Motor_pulley,Al 6061,1.67,27.0,-34.0,29.0
+Motor_bracket,Al 6061,6.51,20.5,-31.82,24.78
+Motor_envelope,Motor mass allowance,95,-0.69,-34.0,29.0
+Timing_belt_envelope,Elastomer,1.21,27.0,-17.0,29.0
+Lead_screw_LH_RH_envelope,Steel,63.48,0.0,-0.0,29.0
+Guide_tube_Y-13,Al 7075 hard-anodized,32.19,-0.0,-13.0,29.0
+Guide_tube_Y+13,Al 7075 hard-anodized,32.19,-0.0,13.0,29.0
+End_support_L,PA12,11.38,-139.0,-0.0,26.54
+Screw_support_L,Bronze,3.47,-139.0,0.0,29.0
+Guide_bushing_Y-13_L,POM,0.75,-91.5,-13.0,29.0
+Lead_nut_L,Bronze,6.94,-91.5,0.0,29.0
+Guide_bushing_Y+13_L,POM,0.75,-91.5,13.0,29.0
+Carriage_L,POM,22.86,-91.5,-0.0,33.48
+Load_sensor_envelope_L,Sensor mass allowance,16,-91.5,-0.0,46.0
+Fin_finger_L,TPU,54.01,-93.2,-0.0,86.02
+Replaceable_pad_L,Silicone,16.89,-83.53,0.0,100.81
+End_support_R,PA12,11.38,139.0,-0.0,26.54
+Screw_support_R,Bronze,3.47,139.0,0.0,29.0
+Guide_bushing_Y-13_R,POM,0.75,91.5,-13.0,29.0
+Lead_nut_R,Bronze,6.94,91.5,0.0,29.0
+Guide_bushing_Y+13_R,POM,0.75,91.5,13.0,29.0
+Carriage_R,POM,22.86,91.5,-0.0,33.48
+Load_sensor_envelope_R,Sensor mass allowance,16,91.5,-0.0,46.0
+Fin_finger_R,TPU,54.01,93.2,-0.0,86.02
+Replaceable_pad_R,Silicone,16.89,83.53,0.0,100.81
+Fasteners_wiring_reserve,Unmodeled allowance,70,0,0,30
+TOTAL_TOOL,,767.69,0.24,-4.58,35.85
+ASSUMED_WORKPIECE,,1800.0,40,0,140
+TOTAL_LOADED,,2567.69,28.11,-1.37,108.86
