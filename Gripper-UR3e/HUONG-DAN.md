@@ -8,6 +8,7 @@ Bản CAD sơ bộ cho mẫu gà 1,80 kg. Cụm dùng hai hàm trượt đối x
 - `dung_gripper.py` là nguồn tham số. Thay đổi kích thước tại đây rồi chạy lại để xuất STEP và bảng khối lượng. Các file STEP lưu hình học ở từng tư thế. Mã Python lưu tham số dựng hình.
 - `Khoi-luong.csv` ghi khối lượng và tọa độ trọng tâm theo mặt bích. Động cơ, cảm biến và chi tiết lắp chưa chọn mã hàng được tính bằng khối lượng giả định. Tải cho camera đặt cố định nằm ngoài ngân sách trên cổ tay.
 - `Phoi-canh-UR3e.png` minh họa hai tư thế từ hình học CAD.
+- [Phối cảnh lắp lên UR3e](Phoi-canh-Gripper-lap-UR3e.png) thể hiện toàn bộ robot và mặt bích ở khe mở 155 mm. Hình dùng mesh gốc và thông số khớp từ [Universal Robots ROS 2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2).
 - [Video chuyển động](Mo-phong-chuyen-dong-gripper-UR3e.mp4) minh họa hai hàm đóng từ 210 xuống 100 mm rồi mở lại. Đây là mô phỏng động học của bộ kẹp.
 
 ```powershell
@@ -17,6 +18,8 @@ py -3.11 .\ve_phoi_canh.py
 ```
 
 Để xuất lại video MP4, cài `imageio-ffmpeg` và chạy `py -3.11 .\ve_chuyen_dong.py`.
+
+Để dựng lại phối cảnh lắp, cài `pycollada`. Tải bảy file DAE từ `meshes/ur3e/visual/` cùng hai file `default_kinematics.yaml` và `visual_parameters.yaml` từ `config/ur3e/` trong nguồn UR nói trên vào cùng một thư mục. Sau đó chạy `py -3.11 .\ve_lap_ur3e.py <thư_mục_tệp_UR3e>`.
 
 ## Mốc hình học
 

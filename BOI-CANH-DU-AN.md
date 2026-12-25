@@ -37,6 +37,7 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | [dung_gripper.py](Gripper-UR3e/dung_gripper.py) | Nguồn CAD tham số bằng CadQuery |
 | [Khoi-luong.csv](Gripper-UR3e/Khoi-luong.csv) | Khối lượng và tọa độ trọng tâm theo chi tiết |
 | [Phoi-canh-UR3e.png](Gripper-UR3e/Phoi-canh-UR3e.png) | Hình hai trạng thái mở |
+| [Phoi-canh-Gripper-lap-UR3e.png](Gripper-UR3e/Phoi-canh-Gripper-lap-UR3e.png) | Phối cảnh lắp gripper lên mô hình UR3e, khe mở 155 mm |
 | [Mo-phong-chuyen-dong-gripper-UR3e.mp4](Gripper-UR3e/Mo-phong-chuyen-dong-gripper-UR3e.mp4) | Video động học của một chu kỳ đóng mở từ 210 xuống 100 mm rồi mở lại |
 | [HUONG-DAN.md](Gripper-UR3e/HUONG-DAN.md) | Hướng dẫn mở, dựng lại và các giới hạn của mô hình |
 
