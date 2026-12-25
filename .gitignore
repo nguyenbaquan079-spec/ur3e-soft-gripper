@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.idea/
+tmp/
+~$*
+*.tmp
+*.swp
+Thumbs.db
+desktop.ini
