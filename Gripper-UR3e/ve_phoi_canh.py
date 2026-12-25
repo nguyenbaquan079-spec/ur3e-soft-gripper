@@ -19,29 +19,33 @@ import vtkmodules.vtkRenderingOpenGL2  # Registers the rendering backend
 from dung_gripper import OPEN_MAX, OPEN_MIN, OUTPUT, build
 
 
+def part_actor(item):
+    vertices, triangles = item.solid.tessellate(0.08)
+    points = vtkPoints()
+    for vertex in vertices:
+        points.InsertNextPoint(*vertex.toTuple())
+    faces = vtkCellArray()
+    for indices in triangles:
+        faces.InsertNextCell(3)
+        for index in indices:
+            faces.InsertCellPoint(index)
+    mesh = vtkPolyData()
+    mesh.SetPoints(points)
+    mesh.SetPolys(faces)
+    mapper = vtkPolyDataMapper()
+    mapper.SetInputData(mesh)
+    actor = vtkActor()
+    actor.SetMapper(mapper)
+    actor.GetProperty().SetColor(item.color)
+    actor.GetProperty().SetInterpolationToFlat()
+    return actor
+
+
 def render(opening, size):
     renderer = vtkRenderer()
     renderer.SetBackground(0.94, 0.96, 0.98)
     for item in build(opening):
-        vertices, triangles = item.solid.tessellate(0.08)
-        points = vtkPoints()
-        for vertex in vertices:
-            points.InsertNextPoint(*vertex.toTuple())
-        faces = vtkCellArray()
-        for indices in triangles:
-            faces.InsertNextCell(3)
-            for index in indices:
-                faces.InsertCellPoint(index)
-        mesh = vtkPolyData()
-        mesh.SetPoints(points)
-        mesh.SetPolys(faces)
-        mapper = vtkPolyDataMapper()
-        mapper.SetInputData(mesh)
-        actor = vtkActor()
-        actor.SetMapper(mapper)
-        actor.GetProperty().SetColor(item.color)
-        actor.GetProperty().SetInterpolationToFlat()
-        renderer.AddActor(actor)
+        renderer.AddActor(part_actor(item))
     window = vtkRenderWindow()
     window.SetOffScreenRendering(1)
     window.SetSize(*size)

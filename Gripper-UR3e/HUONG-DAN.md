@@ -8,12 +8,15 @@ Bản CAD sơ bộ cho mẫu gà 1,80 kg. Cụm dùng hai hàm trượt đối x
 - `dung_gripper.py` là nguồn tham số. Thay đổi kích thước tại đây rồi chạy lại để xuất STEP và bảng khối lượng. Các file STEP lưu hình học ở từng tư thế. Mã Python lưu tham số dựng hình.
 - `Khoi-luong.csv` ghi khối lượng và tọa độ trọng tâm theo mặt bích. Động cơ, cảm biến và chi tiết lắp chưa chọn mã hàng được tính bằng khối lượng giả định. Tải cho camera đặt cố định nằm ngoài ngân sách trên cổ tay.
 - `Phoi-canh-UR3e.png` minh họa hai tư thế từ hình học CAD.
+- [Video chuyển động](Mo-phong-chuyen-dong-gripper-UR3e.mp4) minh họa hai hàm đóng từ 210 xuống 100 mm rồi mở lại. Đây là mô phỏng động học của bộ kẹp.
 
 ```powershell
 py -3.11 -m pip install cadquery==2.8.0
 py -3.11 .\dung_gripper.py
 py -3.11 .\ve_phoi_canh.py
 ```
+
+Để xuất lại video MP4, cài `imageio-ffmpeg` và chạy `py -3.11 .\ve_chuyen_dong.py`.
 
 ## Mốc hình học
 
