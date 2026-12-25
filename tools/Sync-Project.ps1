@@ -21,7 +21,7 @@ function Invoke-ProjectGit {
     }
 }
 
-$gitDir = Invoke-ProjectGit rev-parse --absolute-git-dir
+$gitDir = Invoke-ProjectGit rev-parse --git-dir
 $logPath = Join-Path $gitDir 'ur3e-sync.log'
 
 function Write-SyncResult($Message) {
