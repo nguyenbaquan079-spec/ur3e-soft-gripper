@@ -20,24 +20,26 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | 4. Tích hợp | 11–13 | Lắp cơ khí, điều khiển kẹp và kết nối camera, chuyển từ mô phỏng sang UR3e |
 | 5. Thử nghiệm | 14–16 | Số liệu thực nghiệm, video demo và báo cáo |
 
-**Đang ở Bước 1, đã có CAD sơ bộ.** Chưa chế tạo, chưa chọn mã động cơ/cảm biến, chưa có URDF tích hợp hay kết quả khảo sát không gian làm việc và chưa thử trên UR3e. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
+**Đang ở Bước 1, đã có CAD sơ bộ cập nhật cho motor Pololu #4845.** Chưa chế tạo, chưa chọn mã cảm biến và driver, chưa có URDF tích hợp hay kết quả khảo sát không gian làm việc và chưa thử trên UR3e. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
 
 ## CAD gripper hiện tại
 
 - Hai hàm trượt đối xứng, **55 mm hành trình mỗi bên**, khe giữa hai mặt đệm **100–210 mm**. Một động cơ đặt gần tâm mặt bích, truyền đai tới vít me hai chiều ren trái/phải. Chừa thể tích cảm biến lực trên mỗi hàm.
+- **Motor Pololu #4845** · DC giảm tốc 12 V, có encoder, Ø25 × 67 mm, 101 g và trục D Ø4 mm. CAD có gá nhôm với hai lỗ M3 cách nhau 17 mm và hai rãnh chỉnh căng đai. Puly motor lỗ Ø4 mm, puly vít me lỗ Ø6 mm. Hai puly 2GT 20 răng dùng đai 112-2GT-06 theo bố trí danh nghĩa, với bích puly Ø15 mm. [Bản vẽ Pololu](https://www.pololu.com/file/0J1634/25d-metal-gearmotor-dimension-diagram.pdf#page=2)
 - Adapter nhôm **Ø63 × 8 mm**, giao diện **ISO 9409-1-50-4-M6**, bốn lỗ thông Ø6,6 trên vòng chia Ø50. Dầm ngang 290 × 43 × 5 mm có lỗ giảm khối lượng, hai ống dẫn hướng nhôm anod cứng Ø10 × 1,5 mm cách nhau 26 mm, bàn trượt POM.
 - Hai ngón TPU cong có đệm silicone tháo rời rộng **48 mm**. Đoạn đệm nhô vào gần mẫu nhất chỉ cao **10 mm**. Đầu ngón thu ra ngoài ở đoạn cuối, nên phép tính giữ tải hiện chỉ xét ma sát. Cần kiểm tra khoảng hở với khay nếu chỉnh ngón để đỡ dưới thân.
 - Gốc tọa độ CAD ở tâm mặt bích, X theo hướng trượt, Z từ mặt bích về phía ngón.
-- **Đã kiểm tra** · Nhập lại hai file STEP, xác nhận solid hợp lệ, kiểm tra khe mở theo bước 5 mm và giao thoa giữa chi tiết ở 100, 155 và 210 mm.
-- **Cần chốt trước khi chế tạo** · Linh kiện truyền động và cảm biến, gá lắp, liên kết ngón, chặn hành trình, dung sai, khả năng chịu lực và độ võng. Động cơ, cảm biến, vít me và puly hiện dùng hình học bao. Khối lượng động cơ và cảm biến là giả định.
+- **Đã kiểm tra** · Nhập lại hai file STEP, xác nhận solid hợp lệ, kiểm tra khe mở theo bước 5 mm và giao thoa giữa chi tiết ở 100, 155 và 210 mm. Hở danh nghĩa 0,5 mm giữa bích puly vít me và ống dẫn hướng, 3,9 mm giữa motor và bàn trượt trái ở khe mở 100 mm.
+- **Cần chốt trước khi chế tạo** · Răng và dung sai puly, tải và lực căng đai, đường dây encoder, cảm biến lực, liên kết ngón và chặn hành trình. Cần kiểm tra độ bền, độ võng và khối lượng thật sau khi lắp.
 
 | Tệp | Nội dung |
 |---|---|
 | [UR3e_Gripper_100mm.step](Gripper-UR3e/UR3e_Gripper_100mm.step) và [UR3e_Gripper_210mm.step](Gripper-UR3e/UR3e_Gripper_210mm.step) | Cụm STEP theo từng tư thế, gồm các solid riêng |
+| [Pololu_4845_Motor_Bracket.step](Gripper-UR3e/Pololu_4845_Motor_Bracket.step) và [Motor_pulley_D4.step](Gripper-UR3e/Motor_pulley_D4.step) | Gá motor và puly Ø4 mm tách riêng |
 | [dung_gripper.py](Gripper-UR3e/dung_gripper.py) | Nguồn CAD tham số bằng CadQuery |
 | [Khoi-luong.csv](Gripper-UR3e/Khoi-luong.csv) | Khối lượng và tọa độ trọng tâm theo chi tiết |
 | [Phoi-canh-UR3e.png](Gripper-UR3e/Phoi-canh-UR3e.png) | Hình hai trạng thái mở |
-| [Phoi-canh-Gripper-lap-UR3e.png](Gripper-UR3e/Phoi-canh-Gripper-lap-UR3e.png) | Phối cảnh lắp gripper lên mô hình UR3e, khe mở 155 mm |
+| [Phoi-canh-Gripper-lap-UR3e.png](Gripper-UR3e/Phoi-canh-Gripper-lap-UR3e.png) | Phối cảnh lắp gripper lên mô hình UR3e, khe mở 155 mm, dùng hình bao motor của bản trước |
 | [Mo-phong-chuyen-dong-gripper-UR3e.mp4](Gripper-UR3e/Mo-phong-chuyen-dong-gripper-UR3e.mp4) | Video động học của một chu kỳ đóng mở từ 210 xuống 100 mm rồi mở lại |
 | [Mo-phong-UR3e-gap-ga-1p5kg.mp4](Gripper-UR3e/Mo-phong-UR3e-gap-ga-1p5kg.mp4) | Video minh họa UR3e hạ cổ tay, kẹp mẫu gà danh nghĩa 1,5 kg ở khe khoảng 150 mm và nâng 115 mm |
 | [HUONG-DAN.md](Gripper-UR3e/HUONG-DAN.md) | Hướng dẫn mở, dựng lại và các giới hạn của mô hình |
@@ -48,11 +50,13 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 |---|---:|---|
 | Giới hạn tải danh định của UR3e | 3,00 kg | Tổng cụm trên cổ tay và vật gắp, có điều kiện về độ lệch trọng tâm |
 | Mục tiêu khối lượng gripper | ≤ 0,80 kg | Ràng buộc thiết kế |
-| Khối lượng gripper theo CAD | 0,76769 kg | Gồm 70 g dự phòng dây và chi tiết lắp, còn khoảng 32 g đến mục tiêu |
-| Trường hợp dùng để dựng CAD | 1,80 kg mẫu → 2,56769 kg tổng | Khối lượng mẫu do người dùng chọn cho bản sơ bộ |
-| Trường hợp đang đánh giá | 1,50 kg mẫu → 2,26769 kg tổng | Khối lượng sau làm sạch là giả định của phép ước tính kích thước |
+| Khối lượng gripper theo CAD | 0,78076 kg | Bản Pololu #4845 gồm 70 g dự phòng dây và chi tiết lắp, còn khoảng 19 g đến mục tiêu |
+| Trường hợp dùng để dựng CAD | 1,80 kg mẫu → 2,58076 kg tổng | Khối lượng mẫu do người dùng chọn cho bản sơ bộ |
+| Trường hợp đang đánh giá | 1,50 kg mẫu → 2,28076 kg tổng | Khối lượng sau làm sạch là giả định của phép ước tính kích thước |
 
-Với mẫu 1,80 kg và trọng tâm mẫu giả định ở (40, 0, 140) mm, trọng tâm chung từ CSV là (28,11; −1,37; 108,86) mm, cách tâm mặt bích khoảng **112 mm**. Mục tiêu thiết kế tạm dùng **≤ 120 mm**. Biểu đồ UR3e giữ tải danh định 3 kg đến khoảng 133 mm rồi giảm. Cần cân và xác nhận trọng tâm thực của kẹp rỗng, kẹp mang vật và các phụ kiện trên cổ tay. [Tài liệu tải và trọng tâm UR3e](https://www.universal-robots.com/manuals/EN/HTML/SW5_25_1/Content/prod-usr-man/complianceUR3e/H_g5_sections/mechanical_interface_g5/maximum_payload_en_3e.htm) · [Đường cong tải](https://www.universal-robots.com/manuals/EN/PDF/SW5_25_1/user-manual-UR3e-PDF_online/710-943-00_UR3e_User_Manual_en_Global.pdf#page=94)
+Với mẫu 1,80 kg và trọng tâm mẫu giả định ở X = 40 mm, Y = 0 mm, Z = 140 mm, trọng tâm chung theo CSV cách tâm mặt bích khoảng **112 mm**. Mục tiêu thiết kế tạm dùng **≤ 120 mm**. Biểu đồ UR3e giữ tải danh định 3 kg đến khoảng 133 mm rồi giảm. Cần cân và xác nhận trọng tâm thực của kẹp rỗng, kẹp mang vật và các phụ kiện trên cổ tay. [Tài liệu tải và trọng tâm UR3e](https://www.universal-robots.com/manuals/EN/HTML/SW5_25_1/Content/prod-usr-man/complianceUR3e/H_g5_sections/mechanical_interface_g5/maximum_payload_en_3e.htm) · [Đường cong tải](https://www.universal-robots.com/manuals/EN/PDF/SW5_25_1/user-manual-UR3e-PDF_online/710-943-00_UR3e_User_Manual_en_Global.pdf#page=94)
+
+Nguồn motor 12 V, driver cầu H và bộ điều khiển gripper đặt ngoài tay máy. UR3e gửi lệnh đóng/mở và chờ báo kẹp đủ trước khi nâng. Bộ điều khiển gripper quản lý encoder, cảm biến lực và giới hạn dòng.
 
 ## Ước tính cho mẫu 1,5 kg
 

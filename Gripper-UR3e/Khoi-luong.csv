@@ -1,11 +1,11 @@
 ﻿Part,Material_or_allowance,Mass_g,CoG_X_mm,CoG_Y_mm,CoG_Z_mm
 UR3e_Adapter_63,Al 6061,60.79,-0.0,0.0,3.89
-Crossbeam,Al 6061,136.99,-0.02,0.02,10.5
-Screw_pulley,Al 6061,1.53,27.0,0.0,29.0
-Motor_pulley,Al 6061,1.67,27.0,-34.0,29.0
-Motor_bracket,Al 6061,6.51,20.5,-31.82,24.78
-Motor_envelope,Motor mass allowance,95,-0.69,-34.0,29.0
-Timing_belt_envelope,Elastomer,1.21,27.0,-17.0,29.0
+Crossbeam,Al 6061,136.98,-0.03,0.02,10.5
+Pololu_4845_Envelope,Pololu published mass,101,-14.31,-36.0,29.0
+Pololu_4845_Motor_Bracket,Al 6061,11.02,24.66,-30.55,23.22
+Screw_pulley_D6,"Al 6061, 2GT envelope",2.73,28.6,-0.0,28.95
+Motor_pulley_D4,"Al 6061, 2GT envelope",3.19,28.55,-36.0,28.94
+Timing_belt_112_2GT_6_Envelope,Elastomer,1.06,29.9,-18.0,29.0
 Lead_screw_LH_RH_envelope,Steel,63.48,0.0,-0.0,29.0
 Guide_tube_Y-13,Al 7075 hard-anodized,32.19,-0.0,-13.0,29.0
 Guide_tube_Y+13,Al 7075 hard-anodized,32.19,-0.0,13.0,29.0
@@ -28,6 +28,6 @@ Load_sensor_envelope_R,Sensor mass allowance,16,91.5,-0.0,46.0
 Fin_finger_R,TPU,54.01,93.2,-0.0,86.02
 Replaceable_pad_R,Silicone,16.89,83.53,0.0,100.81
 Fasteners_wiring_reserve,Unmodeled allowance,70,0,0,30
-TOTAL_TOOL,,767.69,0.24,-4.58,35.85
+TOTAL_TOOL,,780.76,-1.25,-5.26,35.69
 ASSUMED_WORKPIECE,,1800.0,40,0,140
-TOTAL_LOADED,,2567.69,28.11,-1.37,108.86
+TOTAL_LOADED,,2580.76,27.52,-1.59,108.44

@@ -17,6 +17,21 @@ WORKPIECE_COG = (40, 0, 140)  # Assumed example, relative to flange
 UNMODELED_GRAMS = 70
 UNMODELED_COG = (0, 0, 30)
 SHAFT_Z = 29
+MOTOR_Y = -36
+MOTOR_FACE_X = 19
+MOTOR_LENGTH = 67
+MOTOR_MASS_G = 101
+MOTOR_BOLT_PITCH = 17
+BRACKET_THICKNESS = 3
+BRACKET_BEAM_HOLES = ((25, -17.5), (38, -17.5))
+PULLEY_HUB_X = 22.5
+PULLEY_HUB_LENGTH = 3.5
+PULLEY_FLANGE_LENGTH = 0.7
+PULLEY_TRACK_WIDTH = 6.4
+PULLEY_TRACK_RADIUS = 6.11
+PULLEY_FLANGE_RADIUS = 7.5
+BELT_WIDTH = 6
+BELT_OUTER_RADIUS = 7.4
 RAIL_Y = 13
 RAIL_RADIUS = 5
 RAIL_INNER_RADIUS = 3.5
@@ -65,6 +80,66 @@ def profile(points, width):
     return cq.Workplane("XZ", origin=(0, width / 2, 49)).polyline(points).close().extrude(width).val()
 
 
+def motor_drive():
+    # Manufacturer front interface with the mounting holes clocked along Y.
+    bracket = block(MOTOR_FACE_X + BRACKET_THICKNESS / 2, MOTOR_Y, 28.5,
+                    BRACKET_THICKNESS, 29, 31)
+    bracket = bracket.fuse(block(30.5, -22, 15, 23, 20, 4))
+    bracket = bracket.cut(cylinder_x(3.6, BRACKET_THICKNESS, MOTOR_FACE_X, MOTOR_Y))
+    for direction in (-1, 1):
+        hole_y = MOTOR_Y + direction * MOTOR_BOLT_PITCH / 2
+        bracket = bracket.cut(cylinder_x(1.65, BRACKET_THICKNESS, MOTOR_FACE_X, hole_y))
+        # 90-degree countersink keeps the M3 head below the pulley stack.
+        bracket = bracket.cut(cq.Solid.makeCone(
+            1.65, 3.15, 1.5, (MOTOR_FACE_X + BRACKET_THICKNESS - 1.5, hole_y, SHAFT_Z), (1, 0, 0),
+        ))
+    for x, y in BRACKET_BEAM_HOLES:
+        slot = cq.Workplane("XY", origin=(x, y, 13)).slot2D(5.4, 3.4, angle=90).extrude(4)
+        bracket = bracket.cut(slot.val())
+
+    rear_x = MOTOR_FACE_X - MOTOR_LENGTH
+    housing = cylinder_x(12.5, MOTOR_LENGTH, rear_x, MOTOR_Y)
+    boss = cylinder_x(3.5, 2.5, MOTOR_FACE_X, MOTOR_Y)
+    shaft = cylinder_x(2, 10, MOTOR_FACE_X + 2.5, MOTOR_Y)
+    shaft = shaft.cut(block(MOTOR_FACE_X + 7.5, MOTOR_Y, SHAFT_Z + 2.5, 10, 5, 2))
+    motor = housing.fuse(boss, shaft)
+    for direction in (-1, 1):
+        hole_y = MOTOR_Y + direction * MOTOR_BOLT_PITCH / 2
+        motor = motor.cut(cylinder_x(1.25, 6, MOTOR_FACE_X - 6, hole_y))
+
+    flange_x = PULLEY_HUB_X + PULLEY_HUB_LENGTH
+    track_x = flange_x + PULLEY_FLANGE_LENGTH
+    end_flange_x = track_x + PULLEY_TRACK_WIDTH
+    pulley_length = end_flange_x + PULLEY_FLANGE_LENGTH - PULLEY_HUB_X
+    drive = [
+        part("Pololu_4845_Envelope", motor, "Pololu published mass", DARK, grams=MOTOR_MASS_G),
+        part("Pololu_4845_Motor_Bracket", bracket, "Al 6061", METAL, density=2.70),
+    ]
+    for y, name, bore_radius in [(0, "Screw_pulley_D6", 3), (MOTOR_Y, "Motor_pulley_D4", 2)]:
+        pulley = cylinder_x(5.6, PULLEY_HUB_LENGTH, PULLEY_HUB_X, y).fuse(
+            cylinder_x(PULLEY_FLANGE_RADIUS, PULLEY_FLANGE_LENGTH, flange_x, y),
+            cylinder_x(PULLEY_TRACK_RADIUS, PULLEY_TRACK_WIDTH, track_x, y),
+            cylinder_x(PULLEY_FLANGE_RADIUS, PULLEY_FLANGE_LENGTH, end_flange_x, y),
+        )
+        pulley = pulley.cut(cylinder_x(bore_radius, pulley_length, PULLEY_HUB_X, y))
+        # Pilot hole for the M3 radial screw, facing the motor shaft flat.
+        pulley = pulley.cut(cyl(1.25, 5.6, (PULLEY_HUB_X + PULLEY_HUB_LENGTH / 2, y, SHAFT_Z)))
+        drive.append(part(name, pulley, "Al 6061, 2GT envelope", METAL, density=2.70))
+
+    belt_x = track_x + (PULLEY_TRACK_WIDTH - BELT_WIDTH) / 2
+
+    def belt_capsule(radius):
+        return block(belt_x + BELT_WIDTH / 2, MOTOR_Y / 2, SHAFT_Z,
+                     BELT_WIDTH, -MOTOR_Y, 2 * radius).fuse(
+            cylinder_x(radius, BELT_WIDTH, belt_x, MOTOR_Y),
+            cylinder_x(radius, BELT_WIDTH, belt_x, 0),
+        )
+
+    belt = belt_capsule(BELT_OUTER_RADIUS).cut(belt_capsule(PULLEY_TRACK_RADIUS))
+    drive.append(part("Timing_belt_112_2GT_6_Envelope", belt, "Elastomer", DARK, density=1.2))
+    return drive
+
+
 def build(opening):
     assert OPEN_MIN <= opening <= OPEN_MAX
     adapter = cyl(31.5, 8, (0, 0, 0))
@@ -82,36 +157,15 @@ def build(opening):
     for side in (-1, 1):
         for y in (-8, 8):
             beam = beam.cut(cyl(1.7, 5, (side * SUPPORT_X, y, 8)))
-    beam = beam.cut(cyl(1.7, 5, (20.5, -18.5, 8)))
+    for x, y in BRACKET_BEAM_HOLES:
+        # M3 tap drill. Install the bracket screws from the underside of the beam.
+        beam = beam.cut(cyl(1.25, 5, (x, y, 8)))
     parts = [
         part("UR3e_Adapter_63", adapter, "Al 6061", METAL, density=2.70),
         part("Crossbeam", beam, "Al 6061", METAL, density=2.70),
     ]
 
-    # Drive is centered to avoid a heavy motor at the end of the crossbeam.
-    bracket = block(20.5, -34, 27, 3, 25, 28)
-    bracket = bracket.cut(cylinder_x(3.5, 3, 19, -34))
-    motor = block(-1, -34, 29, 40, 22, 22).fuse(cylinder_x(2.5, 12, 19, -34))
-    for y, name, bore in [(0, "Screw_pulley", 3), (-34, "Motor_pulley", 2.5)]:
-        pulley = sleeve(6, 24, y, 6.25, bore)
-        parts.append(part(name, pulley, "Al 6061", METAL, density=2.70))
-    belt = (
-        block(27, -17, 29, 6, 34, 15.5).fuse(
-            cylinder_x(7.75, 6, 24, -34), cylinder_x(7.75, 6, 24, 0)
-        ).cut(
-            block(27, -17, 29, 6, 34, 12.5).fuse(
-                cylinder_x(6.25, 6, 24, -34), cylinder_x(6.25, 6, 24, 0)
-            )
-        )
-    )
-    bracket = bracket.fuse(block(20.5, -22, 15, 11, 12, 4))
-    bracket = bracket.cut(cyl(1.35, 4, (20.5, -18.5, 13)))
-    # The bracket foot sits on the crossbeam (z=13).
-    parts.extend([
-        part("Motor_bracket", bracket, "Al 6061", METAL, density=2.70),
-        part("Motor_envelope", motor, "Motor mass allowance", DARK, grams=95),
-        part("Timing_belt_envelope", belt, "Elastomer", DARK, density=1.2),
-    ])
+    parts.extend(motor_drive())
 
     screw = cylinder_x(3, 286, -143, 0)
     parts.append(part("Lead_screw_LH_RH_envelope", screw, "Steel", STEEL, density=7.85))
@@ -220,3 +274,6 @@ if __name__ == "__main__":
         validate(parts, gap, pairwise=gap in (OPEN_MIN, 155, OPEN_MAX))
         if gap in (OPEN_MIN, OPEN_MAX):
             export(parts, gap)
+    for item in parts:
+        if item.name in ("Pololu_4845_Motor_Bracket", "Motor_pulley_D4"):
+            item.solid.exportStep(str(OUTPUT / f"{item.name}.step"))
