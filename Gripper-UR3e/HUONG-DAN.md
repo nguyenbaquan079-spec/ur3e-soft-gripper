@@ -10,6 +10,7 @@ Bản CAD sơ bộ cho mẫu gà 1,80 kg. Cụm dùng hai hàm trượt đối x
 - `Phoi-canh-UR3e.png` minh họa hai tư thế từ hình học CAD.
 - [Phối cảnh lắp lên UR3e](Phoi-canh-Gripper-lap-UR3e.png) thể hiện toàn bộ robot và mặt bích ở khe mở 155 mm. Hình dùng mesh gốc và thông số khớp từ [Universal Robots ROS 2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/22f055da2).
 - [Video chuyển động](Mo-phong-chuyen-dong-gripper-UR3e.mp4) minh họa hai hàm đóng từ 210 xuống 100 mm rồi mở lại. Đây là mô phỏng động học của bộ kẹp.
+- [Video chu kỳ gắp và nâng mẫu gà](Mo-phong-UR3e-gap-ga-1p5kg.mp4) dùng động học ngược UR3e để hạ và nâng thẳng đứng, khép hàm khoảng 150 mm và nâng mẫu 115 mm. Mẫu minh họa được gắn theo chuyển động kẹp ở pha nâng.
 
 ```powershell
 py -3.11 -m pip install cadquery==2.8.0
@@ -20,6 +21,8 @@ py -3.11 .\ve_phoi_canh.py
 Để xuất lại video MP4, cài `imageio-ffmpeg` và chạy `py -3.11 .\ve_chuyen_dong.py`.
 
 Để dựng lại phối cảnh lắp, cài `pycollada`. Tải bảy file DAE từ `meshes/ur3e/visual/` cùng hai file `default_kinematics.yaml` và `visual_parameters.yaml` từ `config/ur3e/` trong nguồn UR nói trên vào cùng một thư mục. Sau đó chạy `py -3.11 .\ve_lap_ur3e.py <thư_mục_tệp_UR3e>`.
+
+Để xuất lại video chu kỳ gắp, dùng cùng thư mục tài nguyên UR3e và chạy `py -3.11 .\ve_chu_trinh_gap_ga.py <thư_mục_tệp_UR3e>` sau khi cài `pycollada` và `imageio-ffmpeg`.
 
 ## Mốc hình học
 

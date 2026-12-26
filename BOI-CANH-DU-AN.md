@@ -39,6 +39,7 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | [Phoi-canh-UR3e.png](Gripper-UR3e/Phoi-canh-UR3e.png) | Hình hai trạng thái mở |
 | [Phoi-canh-Gripper-lap-UR3e.png](Gripper-UR3e/Phoi-canh-Gripper-lap-UR3e.png) | Phối cảnh lắp gripper lên mô hình UR3e, khe mở 155 mm |
 | [Mo-phong-chuyen-dong-gripper-UR3e.mp4](Gripper-UR3e/Mo-phong-chuyen-dong-gripper-UR3e.mp4) | Video động học của một chu kỳ đóng mở từ 210 xuống 100 mm rồi mở lại |
+| [Mo-phong-UR3e-gap-ga-1p5kg.mp4](Gripper-UR3e/Mo-phong-UR3e-gap-ga-1p5kg.mp4) | Video minh họa UR3e hạ cổ tay, kẹp mẫu gà danh nghĩa 1,5 kg ở khe khoảng 150 mm và nâng 115 mm |
 | [HUONG-DAN.md](Gripper-UR3e/HUONG-DAN.md) | Hướng dẫn mở, dựng lại và các giới hạn của mô hình |
 
 ## Tải trọng và trọng tâm
@@ -60,6 +61,8 @@ Với mẫu 1,80 kg và trọng tâm mẫu giả định ở (40, 0, 140) mm, tr
 **Bề ngang tại điểm kẹp.** Dùng **90 mm** làm trường hợp kiểm tra khe đóng. Ngón hiện chỉ đóng đến 100 mm, nên có thể hết hành trình trước khi ép được một thân rộng 90 mm. Nguồn tham chiếu trên gà Sanhuang khối lượng trung bình 1,78 kg cho bề ngang bụng trung bình 87,2 mm, dải 60,2–117,4 mm. Số liệu đó đo qua bụng của giống trong nghiên cứu. [Nghiên cứu đo 3D thân gà, Hình 6 và Bảng 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC11652860/)
 
 **Khả năng giữ bằng ma sát.** Với hai hàm kẹp ngang, mẫu 1,50 kg, gia tốc nâng giả định 1 m/s² và hệ số dự phòng 1,5, lực giữ dọc yêu cầu là khoảng **24,3 N**. Theo mô hình đối xứng, lực ép mỗi hàm là `1,5 × m × (g + a) / (2 × μ)`. Với μ = 0,20 / 0,30 / 0,40, lực ép tương ứng khoảng **61 / 41 / 30 N mỗi hàm**. Các hệ số ma sát là giả định để phân tích độ nhạy. Chưa đo lực ép thực, tải tại thời điểm trượt hoặc mức biến dạng chấp nhận được của mẫu ướt. [Cách tính tải khi kẹp bằng ma sát](https://assets.robotiq.com/website-assets/support_documents/document/2F-85_2F-140_UR_PDF_20210623.pdf#page=124)
+
+**Video chu kỳ gắp.** Quỹ đạo minh họa dùng động học ngược với hướng cổ tay cố định khi hạ và nâng. Vật mẫu hình gà di chuyển cùng gripper sau pha khép hàm theo quy tắc dựng hình. Khối lượng 1,5 kg là nhãn danh nghĩa của tình huống minh họa. Lực kẹp, biến dạng, ma sát và khả năng rơi cần được kiểm chứng bằng mô phỏng vật lý hoặc thực nghiệm.
 
 ## Việc cần làm tiếp trong Bước 1
 

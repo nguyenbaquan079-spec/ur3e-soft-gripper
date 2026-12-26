@@ -50,18 +50,36 @@ def from_config(values):
     return transform([1000 * values[key] for key in POSITION_KEYS], [values[key] for key in ROTATION_KEYS])
 
 
+def load_kinematics(assets):
+    return yaml.safe_load((assets / "default_kinematics.yaml").read_text(encoding="utf-8"))["kinematics"]
+
+
+def robot_frames(kinematics, joint_angles):
+    world = np.eye(4)
+    frames = {"base": world}
+    for (name, _), yaw in zip(LINKS[1:], joint_angles):
+        world = world @ from_config(kinematics[name]) @ transform((0, 0, 0), (0, 0, yaw))
+        frames[name] = world
+    wrist_flange = transform((0, 0, 0), (0, -np.pi / 2, -np.pi / 2))
+    flange_tool = transform((0, 0, 0), (np.pi / 2, 0, np.pi / 2))
+    return frames, world @ wrist_flange @ flange_tool
+
+
+def set_robot_frames(actors_by_link, frames):
+    for name, actors in actors_by_link.items():
+        frame = vtk_matrix(frames[name])
+        for actor in actors:
+            actor.SetUserMatrix(frame)
+
+
 def robot_geometry(assets):
-    kinematics = yaml.safe_load((assets / "default_kinematics.yaml").read_text(encoding="utf-8"))["kinematics"]
+    kinematics = load_kinematics(assets)
     visuals = yaml.load(
         (assets / "visual_parameters.yaml").read_text(encoding="utf-8"), Loader=URVisualLoader,
     )["mesh_files"]
-    world = np.eye(4)
     actors_by_link = {}
-    for index, (name, filename) in enumerate(LINKS):
-        if index:
-            yaw = np.deg2rad(JOINTS_DEG[index - 1])
-            world = world @ from_config(kinematics[name]) @ transform((0, 0, 0), (0, 0, yaw))
-        mesh_pose = world @ from_config(visuals[name]["mesh_offset"])
+    for name, filename in LINKS:
+        mesh_pose = from_config(visuals[name]["mesh_offset"])
         model = collada.Collada(str(assets / (filename + ".dae")))
         link_actors = []
         for geometry in model.scene.objects("geometry"):
@@ -75,9 +93,9 @@ def robot_geometry(assets):
                 rgb = primitive.material.effect.diffuse[:3]
                 link_actors.append(mesh_actor(vertices, primitive.vertex_index, tuple(c**0.48 for c in rgb)))
         actors_by_link[name] = link_actors
-    wrist_flange = transform((0, 0, 0), (0, -np.pi / 2, -np.pi / 2))
-    flange_tool = transform((0, 0, 0), (np.pi / 2, 0, np.pi / 2))
-    return actors_by_link, world @ wrist_flange @ flange_tool
+    frames, tool_pose = robot_frames(kinematics, np.deg2rad(JOINTS_DEG))
+    set_robot_frames(actors_by_link, frames)
+    return actors_by_link, tool_pose
 
 
 def mesh_actor(vertices, indices, color):
