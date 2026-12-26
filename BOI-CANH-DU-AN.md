@@ -20,7 +20,7 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | 4. Tích hợp | 11–13 | Lắp cơ khí, điều khiển kẹp và kết nối camera, chuyển từ mô phỏng sang UR3e |
 | 5. Thử nghiệm | 14–16 | Số liệu thực nghiệm, video demo và báo cáo |
 
-**Đang ở Bước 1, đã có CAD sơ bộ cập nhật cho motor Pololu #4845.** Chưa chế tạo, chưa chọn mã cảm biến và driver, chưa có URDF tích hợp hay kết quả khảo sát không gian làm việc và chưa thử trên UR3e. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
+**Đang ở Bước 1, đã có CAD sơ bộ cập nhật cho motor Pololu #4845 và sơ đồ điện nguyên mẫu.** Chưa chế tạo, chưa có URDF tích hợp hay kết quả khảo sát không gian làm việc và chưa thử trên UR3e. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
 
 ## CAD gripper hiện tại
 
@@ -43,6 +43,7 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | [Mo-phong-chuyen-dong-gripper-UR3e.mp4](Gripper-UR3e/Mo-phong-chuyen-dong-gripper-UR3e.mp4) | Video động học của một chu kỳ đóng mở từ 210 xuống 100 mm rồi mở lại |
 | [Mo-phong-UR3e-gap-ga-1p5kg.mp4](Gripper-UR3e/Mo-phong-UR3e-gap-ga-1p5kg.mp4) | Video minh họa UR3e hạ cổ tay, kẹp mẫu gà danh nghĩa 1,5 kg ở khe khoảng 150 mm và nâng 115 mm |
 | [HUONG-DAN.md](Gripper-UR3e/HUONG-DAN.md) | Hướng dẫn mở, dựng lại và các giới hạn của mô hình |
+| [DIEN-GRIPPER.md](Gripper-UR3e/DIEN-GRIPPER.md) và [sơ đồ đấu nối](Gripper-UR3e/So-do-dau-noi-UR3e-Gripper.png) | Danh sách linh kiện, nguồn 12 V, cách ly I/O UR3e và bảng nối chân |
 
 ## Tải trọng và trọng tâm
 
@@ -57,6 +58,8 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 Với mẫu 1,80 kg và trọng tâm mẫu giả định ở X = 40 mm, Y = 0 mm, Z = 140 mm, trọng tâm chung theo CSV cách tâm mặt bích khoảng **112 mm**. Mục tiêu thiết kế tạm dùng **≤ 120 mm**. Biểu đồ UR3e giữ tải danh định 3 kg đến khoảng 133 mm rồi giảm. Cần cân và xác nhận trọng tâm thực của kẹp rỗng, kẹp mang vật và các phụ kiện trên cổ tay. [Tài liệu tải và trọng tâm UR3e](https://www.universal-robots.com/manuals/EN/HTML/SW5_25_1/Content/prod-usr-man/complianceUR3e/H_g5_sections/mechanical_interface_g5/maximum_payload_en_3e.htm) · [Đường cong tải](https://www.universal-robots.com/manuals/EN/PDF/SW5_25_1/user-manual-UR3e-PDF_online/710-943-00_UR3e_User_Manual_en_Global.pdf#page=94)
 
 Nguồn motor 12 V, driver cầu H và bộ điều khiển gripper đặt ngoài tay máy. UR3e gửi lệnh đóng/mở và chờ báo kẹp đủ trước khi nâng. Bộ điều khiển gripper quản lý encoder, cảm biến lực và giới hạn dòng.
+
+Thiết kế điện chọn DRV8874 Pololu #4035, Arduino Nano Every, hai FUTEK LLB130 mã FSH04856 và hai SparkFun HX711. Cách ly quang ba tín hiệu DO0 OPEN, DO1 CLOSE và DI0 GRIP_OK. Gá truyền lực, cảm biến thực và công tắc hành trình cần đưa vào CAD trước khi lắp và cân lại.
 
 ## Ước tính cho mẫu 1,5 kg
 
