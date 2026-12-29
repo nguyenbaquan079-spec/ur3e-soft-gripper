@@ -33,6 +33,13 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 
 ## CAD gripper hiện tại
 
+### Phương án Fin Ray đang đánh giá
+
+- Phương án thử dùng hai hàm quay, bốn ngón TPU và một vít me, với một gá chỉnh góc cho hàng ngón phía thân hẹp. [STEP từng ngón](Gripper-UR3e/Fin-Ray-cong/Ngon-Fin-Ray-cong-110mm.step) · [Mô phỏng vòng đầu](Gripper-UR3e/Phan-tich-Fin-Ray/Kiem-tra-kha-thi-Fin-Ray.md)
+- Với mẫu 1,5 kg có hai tiết diện ngang 110/150 hoặc 120/150 mm, lệch ngang 8 mm và dọc 20 mm, lưới mịn cho **27,9 và 31,7 N** theo mô hình không tính ma sát. Hai ngón hàng hẹp dùng gá vào 4 mm, cong mũi thêm 12 mm và gia cường sống lưng, góc đóng thử 27° so với 24° ở hàng rộng. Ca hẹp 90 và 100 mm giảm còn **19,0 và 23,9 N**. Cần thử kéo 25 N trên mẫu ướt trước khi chốt CAD cụm Fin Ray. [Báo cáo, dữ liệu và thông số cơ cấu đề xuất](Gripper-UR3e/Phan-tich-Fin-Ray/Thu-lai-mau-hep-va-lech.md)
+
+### Bản hàm trượt Pololu
+
 - Hai hàm trượt đối xứng, **55 mm hành trình mỗi bên**, khe giữa hai mặt đệm **100–210 mm**. Một động cơ đặt gần tâm mặt bích, truyền đai tới vít me hai chiều ren trái/phải. Chừa thể tích cảm biến lực trên mỗi hàm.
 - **Motor Pololu #4845** · DC giảm tốc 12 V, có encoder, Ø25 × 67 mm, 101 g và trục D Ø4 mm. CAD có gá nhôm với hai lỗ M3 cách nhau 17 mm và hai rãnh chỉnh căng đai. Puly motor lỗ Ø4 mm, puly vít me lỗ Ø6 mm. Hai puly 2GT 20 răng dùng đai 112-2GT-06 theo bố trí danh nghĩa, với bích puly Ø15 mm. [Bản vẽ Pololu](https://www.pololu.com/file/0J1634/25d-metal-gearmotor-dimension-diagram.pdf#page=2)
 - Adapter nhôm **Ø63 × 8 mm**, giao diện **ISO 9409-1-50-4-M6**, bốn lỗ thông Ø6,6 trên vòng chia Ø50. Dầm ngang 290 × 43 × 5 mm có lỗ giảm khối lượng, hai ống dẫn hướng nhôm anod cứng Ø10 × 1,5 mm cách nhau 26 mm, bàn trượt POM.

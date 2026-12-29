@@ -67,11 +67,11 @@ def plot(args):
              color="#49616d", size=11)
     left, right = axes[0]
     for name, label, color in (("Gốc 24°", "Gá gốc 24°", "#71879a"), (args.candidate, args.label, "#17817c")):
-        widths = (110, 120)
+        widths = (90, 100, 110, 120)
         left.plot(widths, [sample(rows, name, w, 8, 20) for w in widths], "o-", color=color, label=label, lw=2.2)
         right.plot((0, 10, 20), [sample(rows, name, 120, 8, y) for y in (0, 10, 20)],
                    "o-", color=color, label=label, lw=2.2)
-    left.set(xlabel="Bề ngang hàng hẹp (mm)", ylabel="Lực giữ quy đổi (N)", xticks=(110, 120),
+    left.set(xlabel="Bề ngang hàng hẹp (mm)", ylabel="Lực giữ quy đổi (N)", xticks=(90, 100, 110, 120),
              title="Lệch ngang 8 mm và dọc thân 20 mm")
     right.set(xlabel="Trọng tâm lệch về hàng hẹp (mm)", ylabel="Lực giữ quy đổi (N)", xticks=(0, 10, 20),
               title="Mẫu 120/150 mm, lệch ngang 8 mm")
@@ -79,7 +79,7 @@ def plot(args):
         axis.set_ylim(bottom=0)
         axis.axhline(DESIGN_LOAD, color="#a35936", ls="--", lw=1, label="Mốc thiết kế 24,3 N")
         axis.grid(axis="y", alpha=.2)
-        axis.legend(loc="upper right", frameon=False, fontsize=9)
+        axis.legend(loc="lower right", frameon=False, fontsize=9)
     instability(snap, axes[1, 0])
     schematic(axes[1, 1])
     fig.text(.083, .032, "Hình dưới bên trái · Mẫu 110 mm, ngón phía xa, gá +4 mm, mũi cong thêm 12 mm, lưới 0,9 mm.",

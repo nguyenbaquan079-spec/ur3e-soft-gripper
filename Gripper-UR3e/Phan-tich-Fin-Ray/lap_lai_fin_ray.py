@@ -98,6 +98,14 @@ def section_cases(batch):
                     yield Section(width, height, 4, offset, extra_curve=curve,
                                   back_reinforcement=factor), (24, 27)
         return
+    if batch == "centering":
+        for width, height in ((110, 80), (120, 85), (150, 100)):
+            for offset in (-5, 0, 5):
+                if width == 150:
+                    yield Section(width, height, 0, offset), (24,)
+                else:
+                    yield Section(width, height, 4, offset, extra_curve=12, back_reinforcement=1.8), (27,)
+        return
     for width, height in ((110, 80), (120, 85), (130, 90), (150, 100), (170, 110)):
         for offset in (-8, -5, 0, 5, 8):
             if width <= 130:
@@ -203,7 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--size", type=float, default=1.3)
     parser.add_argument("--batch",
                         choices=("screen", "height", "curve", "fine", "confirm", "extreme", "extreme-reinforced",
-                                 "sensitivity", "reinforce"),
+                                 "sensitivity", "reinforce", "centering"),
                         default="screen")
     parser.add_argument("--width", type=int, action="append")
     parser.add_argument("--inset", type=int, action="append")

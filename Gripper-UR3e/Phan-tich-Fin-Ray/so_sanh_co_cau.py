@@ -78,18 +78,18 @@ def linkage(degrees, geometry=(22, 12, 65)):
     angle = np.deg2rad(degrees)
     c, s = np.cos(angle), np.sin(angle)
     x = 80 - a*c - b*s
-    z = np.sqrt(np.maximum(0, length**2 - x**2))
     with np.errstate(divide="ignore", invalid="ignore"):
+        z = np.sqrt(length**2 - x**2)
         gain = a*c + b*s - x*(a*s - b*c)/z
     return 53 - a*s + b*c - z, gain, x, z
 
 
 def drive_forces(fingers, angle, mu, geometry):
     _, travel_gain, reach, projection = linkage(angle, geometry)
-    if travel_gain <= 0 or projection <= 0:
+    if not np.isfinite(travel_gain) or travel_gain <= 0 or projection <= 0:
         return np.inf, np.inf, np.inf
     moments = [
-        float(row["moment_Nmm"]) + mu*float(row.get("moment_friction_per_mu_Nmm", 0))
+        float(row["moment_Nmm"]) + mu*float(row.get("moment_friction_per_mu_Nmm") or 0)
         for row in fingers
     ]
     axial = np.abs([moments[0] + moments[2], moments[1] + moments[3]]) / travel_gain
@@ -140,6 +140,12 @@ def run_scenarios(table, setups=SETUPS, geometry=(22, 12, 65), material=12, pena
                 rows.append(dict(configuration=setup.label, front_width_mm=w1, front_height_mm=h1,
                                  rear_width_mm=w2, rear_height_mm=h2, offset_front_mm=x,
                                  offset_rear_mm=x*relative, CG_toward_front_mm=y, pivot_height_mm=hc,
+                                 front_angle_deg=setup.front_angle, rear_angle_deg=setup.rear_angle,
+                                 jaw_angle_deg=setup.jaw_angle or setup.rear_angle,
+                                 front_inset_mm=setup.inset, rear_inset_mm=setup.rear_inset,
+                                 front_extra_curve_mm=setup.curve, rear_extra_curve_mm=setup.rear_curve,
+                                 front_back_stiffness=setup.front_back_stiffness,
+                                 rear_back_stiffness=setup.rear_back_stiffness,
                                  modulus_MPa=material, penalty_Nmm2=penalty, mu=mu,
                                  minimum_support_N=cap, initial_support_N=initial,
                                  maximum_screw_N=axial, maximum_rod_N=rod, maximum_guide_side_N=side,
@@ -153,7 +159,7 @@ def drive_grid():
     for a, b, length in product(range(18, 31, 2), range(8, 21, 2), range(60, 77)):
         geom = a, b, length
         positions, gain, _, projection = linkage(angles, geom)
-        if projection.min() < 15 or gain.min() < 1:
+        if not np.isfinite(gain).all() or projection.min() < 15 or gain.min() < 1:
             continue
         stroke = positions[0] - positions[-1]
         if stroke <= 40:
@@ -165,7 +171,7 @@ def drive_grid():
 def openings(step):
     mesh = section_mesh(step, 1.85)
     rows = []
-    for inset, curve in {(0, 0), (4, 0), (8, 0), (0, 6), (0, 12), (4, 6), (4, 12), (8, 12)}:
+    for inset, curve in ((0, 0), (4, 0), (8, 0), (0, 6), (0, 12), (4, 6), (4, 12), (8, 12)):
         model = mounted_model(mesh, inset, curve)
         for theta, width, offset in product((-24, -22, -20, -19, -17), (110, 120, 130, 150, 170), (0, 5, 8)):
             results = [approach_sweep(model, Case("entry", width=width, height=height, offset=offset), theta)
