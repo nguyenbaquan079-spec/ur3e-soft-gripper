@@ -20,7 +20,16 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 | 4. Tích hợp | 11–13 | Lắp cơ khí, điều khiển kẹp và kết nối camera, chuyển từ mô phỏng sang UR3e |
 | 5. Thử nghiệm | 14–16 | Số liệu thực nghiệm, video demo và báo cáo |
 
-**Đang ở Bước 1, đã có CAD sơ bộ cập nhật cho motor Pololu #4845 và sơ đồ điện nguyên mẫu.** Chưa chế tạo, chưa có URDF tích hợp hay kết quả khảo sát không gian làm việc và chưa thử trên UR3e. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
+**Đang ở Bước 1, đã có CAD sơ bộ cập nhật cho motor Pololu #4845 và sơ đồ điện nguyên mẫu.** Đã kiểm tra điều khiển UR3e thật với cổ tay để trống. Các đầu ra còn lại của Bước 1 gồm chế tạo gripper, tích hợp URDF và khảo sát không gian làm việc. Các bước thị giác, mô phỏng và RL là kế hoạch theo đề cương.
+
+## Thử điều khiển UR3e từ Ubuntu
+
+- **Ngày 29/12/2026** · Laptop nối trực tiếp với tủ UR3e qua Ethernet. Thiết lập dùng Ubuntu 22.04, ROS 2 Humble, `ur_robot_driver` 2.17.0, PolyScope 5.23.0 và External Control URCap 1.0.5. Driver xác nhận hiệu chuẩn riêng của robot và nhận trạng thái khớp qua RTDE.
+- **Thử quỹ đạo khớp** · Với cổ tay để trống, gửi mục tiêu `FollowJointTrajectory` thay đổi `wrist_3_joint` thêm 2° so với góc đo lúc gửi. Góc đích của năm khớp còn lại giữ theo tư thế hiện tại. ROS 2 báo `SUCCEEDED` và `error_code: 0`.
+- **Thử điều khiển bằng RViz** · Kéo tay nắm tại đầu tay máy trong RViz, MoveIt Servo chuyển thao tác kéo thành lệnh vận tốc gửi qua `forward_position_controller`. Sau khi chỉnh tư thế trên PolyScope để tránh điểm kỳ dị, người vận hành xác nhận tay máy thật chuyển động theo thao tác kéo. Một lần kéo ghi được **15,2 mm** độ dịch chuyển của TCP tại lúc thả chuột. Log cũng ghi nhận Servo giảm tốc khi tiến gần điểm kỳ dị.
+- **Thử lập và chạy quỹ đạo MoveIt** · Đặt tư thế đích trong bảng MotionPlanning của RViz, lập quỹ đạo rồi bấm **Execute**. MoveIt gửi quỹ đạo đến `scaled_joint_trajectory_controller` và ghi nhận `Execution completed: SUCCEEDED` trong hai lượt thử được lưu log. Người vận hành xác nhận mô hình RViz cập nhật theo chuyển động của UR3e thật khi thực thi.
+- **Cấu hình thử** · Giới hạn mục tiêu tịnh tiến 80 mm, góc quay 10° trên mỗi lần kéo và vận tốc tịnh tiến lệnh 15 mm/s. Phép thử sử dụng tay máy trống tải, với tệp hiệu chuẩn trích trực tiếp từ robot. Nguồn ghi nhận gồm log ROS 2, ảnh Terminal và quan sát trên robot thật.
+- **Cách chạy** · [Script khởi động](ros2/start_ur3e_rviz.sh) mở driver và RViz, chờ người vận hành chạy External Control trên PolyScope rồi kích hoạt bộ điều khiển. Chế độ mặc định `servo` điều khiển liên tục trong khi kéo tay nắm. Chế độ `moveit` dùng `scaled_joint_trajectory_controller` để đặt tư thế đích, xem quỹ đạo bằng **Plan** rồi thực thi bằng **Execute**. [Launch RViz](ros2/ur3e_rviz.launch.py) có các tham số `launch_servo` và `mock_hardware` để chạy phiên mô phỏng riêng.
 
 ## CAD gripper hiện tại
 
