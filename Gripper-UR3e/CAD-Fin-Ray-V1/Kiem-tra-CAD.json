@@ -1,0 +1,77 @@
+{
+  "mass_g": 785.4922558725153,
+  "modeled_mass_g": 751.4922558725153,
+  "contingency_g": 34.0,
+  "tool_cog_xyz_mm": [
+    7.046864424418562e-08,
+    6.353371798620683,
+    93.65189163603186
+  ],
+  "mass_with_1p5kg_kg": 2.2854922558725153,
+  "cog_with_1p5kg_xyz_mm_at_8_20_200": [
+    5.250510048554693,
+    15.30984156983604,
+    163.44961776529962
+  ],
+  "mass_by_group_g": {
+    "drive": 195.24671949984415,
+    "finger": 223.24052345293052,
+    "flange": 58.868731009633166,
+    "frame": 114.12008996500775,
+    "jaw": 106.53733946209903,
+    "link": 24.829961523803885,
+    "slider": 28.648890959197352
+  },
+  "travel_mm": 37.82106278436176,
+  "open_pin_z_mm": 104.42394041483588,
+  "close_pin_z_mm": 66.60287763047413,
+  "hard_stop_travel_mm": 42.80000000000001,
+  "empty_test_angle_deg": 21.0,
+  "empty_test_travel_mm": 35.751797718830446,
+  "minimum_empty_shim_mm": 4.572142696005443,
+  "thread_len_mm": 57.0,
+  "belt_center_mm": 44.544297617189855,
+  "thread_turns": 18.91053139218088,
+  "collision_audit": {
+    "sampled_jaw_deg": [
+      -22,
+      -18,
+      -14,
+      -10,
+      -6,
+      -2,
+      2,
+      6,
+      10,
+      14,
+      18,
+      21,
+      24
+    ],
+    "rigid_interferences_over_0p04_mm3": 0,
+    "unloaded_narrow_tip_overlap_at_24_deg_mm3": 275.61577234021894
+  },
+  "step_imported_solids": {
+    "Mo": 98,
+    "Dong": 98
+  },
+  "triangles_Hang-rong": 5620,
+  "triangles_mount_Hang-rong": 3526,
+  "triangles_Hang-hep": 68344,
+  "triangles_mount_Hang-hep": 3446,
+  "open_approach_gap_narrow_120x85_x8_mm": 18.13620617999807,
+  "open_approach_gap_wide_170x110_x8_mm": 9.186623901099509,
+  "actual_tool_open_bounds_mm": [
+    [
+      -124.8427476601605,
+      -61.0,
+      -6.0
+    ],
+    [
+      124.8427476601605,
+      61.0,
+      240.69106652091028
+    ]
+  ],
+  "empty_close_narrow_tip_clearance_mm": 6.573918781048866
+}

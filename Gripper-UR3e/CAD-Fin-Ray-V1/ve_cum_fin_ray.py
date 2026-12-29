@@ -76,7 +76,7 @@ def render(args):
     overview = view(wrist_assets(args.ur_meshes) + [cad_actor(p) for p in assembly_parts(parts, digits, OPEN)],
                     (810, 800), (0, -9, 50), (300, -490, 32), 222)
     closed = view([cad_actor(p) for p in assembly_parts(parts, digits, EMPTY_CLOSE)],
-                  (650, 800), (0, 2, 108), (245, 510, 20), 148)
+                  (650, 800), (0, 2, 108), (245, 510, 20), 169)
     canvas = Image.new("RGB", (1570, 1060), "#f7fafb")
     canvas.paste(overview, (49, 175))
     canvas.paste(closed, (872, 175))

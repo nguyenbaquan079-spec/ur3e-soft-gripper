@@ -37,6 +37,7 @@ Tài liệu bàn giao bối cảnh để tiếp tục dự án trong các cuộc
 
 - Phương án thử dùng hai hàm quay, bốn ngón TPU và một vít me, với một gá chỉnh góc cho hàng ngón phía thân hẹp. [STEP từng ngón](Gripper-UR3e/Fin-Ray-cong/Ngon-Fin-Ray-cong-110mm.step) · [Mô phỏng vòng đầu](Gripper-UR3e/Phan-tich-Fin-Ray/Kiem-tra-kha-thi-Fin-Ray.md)
 - Với mẫu 1,5 kg có hai tiết diện ngang 110/150 hoặc 120/150 mm, lệch ngang 8 mm và dọc 20 mm, lưới mịn cho **27,9 và 31,7 N** theo mô hình không tính ma sát. Hai ngón hàng hẹp dùng gá vào 4 mm, cong mũi thêm 12 mm và gia cường sống lưng, góc đóng thử 27° so với 24° ở hàng rộng. Ca hẹp 90 và 100 mm giảm còn **19,0 và 23,9 N**. Cần thử kéo 25 N trên mẫu ướt trước khi chốt CAD cụm Fin Ray. [Báo cáo, dữ liệu và thông số cơ cấu đề xuất](Gripper-UR3e/Phan-tich-Fin-Ray/Thu-lai-mau-hep-va-lech.md)
+- Đã dựng CAD cụm chế thử Fin Ray. Toàn cụm ước tính **785,5 g**, đã gồm 34 g dự phòng. TR8×2 có **37,82 mm** hành trình làm việc, giới hạn chạy khô **35,75 mm**. Mặt bích ISO 9409-1-50-4-M6 có gờ định tâm và chốt định hướng. Tình trạng hiện tại là CAD đã kiểm tra giao thoa phần cứng, cần cân và thử lực trên mẫu chế tạo. [STEP, STL, BOM và hướng dẫn chế thử](Gripper-UR3e/CAD-Fin-Ray-V1/HUONG-DAN.md)
 
 ### Bản hàm trượt Pololu
 

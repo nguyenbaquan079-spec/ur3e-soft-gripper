@@ -1,0 +1,100 @@
+﻿component,assembly,material,quantity,solid_volume_mm3,estimated_mass_g
+Adapter_ISO9409_50_4_M6,flange,Al 6061,1,14775.22,39.893
+M6x12_Flange_1,flange,Acier,1,810.53,4.3
+M6x12_Flange_2,flange,Acier,1,810.53,4.3
+M6x12_Flange_3,flange,Acier,1,810.53,4.3
+M6x12_Flange_4,flange,Acier,1,810.53,4.3
+Dowel_D6_x8,flange,Acier,1,226.19,1.776
+M4x35_Adapter_to_Post_L_-5,frame,Acier,1,453.29,3.8
+M4x35_Adapter_to_Post_L_+5,frame,Acier,1,453.29,3.8
+Post_L,frame,Al 6061,1,1777.32,4.799
+M4x35_Adapter_to_Post_R_-5,frame,Acier,1,453.29,3.8
+M4x35_Adapter_to_Post_R_+5,frame,Acier,1,453.29,3.8
+Post_R,frame,Al 6061,1,1777.32,4.799
+Motor_and_guide_plate_4mm,frame,Al 6061,1,11327.37,30.584
+Bushing_D10_Front_-80,frame,Laiton,1,84.09,0.715
+Bushing_D10_Front_+80,frame,Laiton,1,84.09,0.715
+Cleat_Front_-22,frame,Al 6061,1,596.95,1.612
+M3_Top_cleat_Front_-22,frame,Acier,1,105.46,1.1
+M3_Side_cleat_Front_-22,frame,Acier,1,103.25,1.1
+Cleat_Front_+22,frame,Al 6061,1,596.95,1.612
+M3_Top_cleat_Front_+22,frame,Acier,1,105.46,1.1
+M3_Side_cleat_Front_+22,frame,Acier,1,103.25,1.1
+Cheek_Front_2p6mm,frame,Al 6061,1,7524.53,20.316
+Bushing_D10_Rear_-80,frame,Laiton,1,84.09,0.715
+Bushing_D10_Rear_+80,frame,Laiton,1,84.09,0.715
+Cleat_Rear_-22,frame,Al 6061,1,596.95,1.612
+M3_Top_cleat_Rear_-22,frame,Acier,1,105.46,1.1
+M3_Side_cleat_Rear_-22,frame,Acier,1,103.25,1.1
+Cleat_Rear_+22,frame,Al 6061,1,596.95,1.612
+M3_Top_cleat_Rear_+22,frame,Acier,1,105.46,1.1
+M3_Side_cleat_Rear_+22,frame,Acier,1,103.25,1.1
+Cheek_Rear_2p6mm,frame,Al 6061,1,7524.53,20.316
+Motor_Pololu_4845_envelope,drive,Acier,1,33058.42,101
+Pulley_G2_20T_D4,drive,Al 6061,1,1005.47,5.5
+Pulley_G2_40T_D8,drive,Al 6061,1,3696.33,12.5
+Belt_150_2GT_06_pitch_envelope,drive,PA-CF,1,668.86,2.6
+M3x8_Csk_Motor_1,drive,Acier,1,56.01,0.88
+M3x8_Csk_Motor_2,drive,Acier,1,56.01,0.88
+M3_Csk_Cartridge_-14.2,drive,Acier,1,53.88,0.8
+M3_Csk_Cartridge_+14.2,drive,Acier,1,53.88,0.8
+Screw_bearing_cartridge,drive,Al 6061,1,3474.53,9.381
+Thrust_F8_16M_8x16x5,drive,Acier,1,751.46,3.94
+Radial_688_D8x16x5,drive,Acier,1,751.46,3.2
+Threaded_lower_seat_envelope,drive,Acier,1,104.29,1.05
+Reverse_thrust_bronze_washer,drive,Laiton,1,140.38,1.193
+Lower_circlip_and_backup_washer,drive,Acier,1,74.53,0.585
+Screw_TR8x2_smooth_journal_and_major_envelope,drive,Acier,1,4169.25,29.201
+Guide_D6x4_-24,drive,Acier,1,1272.35,9.988
+Guide_stop_open_-24,drive,Al 6061,1,162.98,0.44
+Guide_stop_close_-24,drive,Al 6061,1,162.98,0.44
+Guide_D6x4_+24,drive,Acier,1,1272.35,9.988
+Guide_stop_open_+24,drive,Al 6061,1,162.98,0.44
+Guide_stop_close_+24,drive,Al 6061,1,162.98,0.44
+Sleeve_6x8x12_-24,slider,PA-CF,1,254.79,0.296
+Sleeve_6x8x12_+24,slider,PA-CF,1,254.79,0.296
+Crosshead_split_pin_guided,slider,Al 6061,1,5672.67,15.316
+Nut_TR8x2_11mm,slider,Laiton,1,1275.48,10.842
+M3_Nut_-8.6,slider,Acier,1,83.08,0.95
+M3_Nut_+8.6,slider,Acier,1,83.08,0.95
+Axle_D10_7075_R,jaw,Al 7075,1,5843.59,16.42
+Rocker_28_20_R,jaw,Al 6061,1,4713.25,12.726
+Link_76_center_to_center_R,link,Al 6061,1,3190.73,8.615
+Pin_D5_crosshead_R,link,Acier,1,218.16,2.0
+Pin_D5_rocker_R,link,Acier,1,218.16,1.8
+Rocker_cross_pin_D3_R,jaw,Acier,1,90.67,0.8
+Fin_Ray_Narrow_R,finger,TPU 95A,1,46443.38,56.196
+Shoe_Narrow_R,jaw,PA-CF,1,4835.56,5.609
+M3_root_Narrow_15_R,jaw,Acier,1,309.05,2.3
+M3_locknut_Narrow_15_R,jaw,Acier,1,47.91,0.4
+M3_root_Narrow_27_R,jaw,Acier,1,309.05,2.3
+M3_locknut_Narrow_27_R,jaw,Acier,1,47.91,0.4
+Shoe_cross_pin_Narrow_R,jaw,Acier,1,87.88,0.75
+Fin_Ray_Wide_R,finger,TPU 95A,1,45804.77,55.424
+Shoe_Wide_R,jaw,PA-CF,1,4666.51,5.413
+M3_root_Wide_15_R,jaw,Acier,1,309.05,2.3
+M3_locknut_Wide_15_R,jaw,Acier,1,47.91,0.4
+M3_root_Wide_27_R,jaw,Acier,1,309.05,2.3
+M3_locknut_Wide_27_R,jaw,Acier,1,47.91,0.4
+Shoe_cross_pin_Wide_R,jaw,Acier,1,87.88,0.75
+Axle_D10_7075_L,jaw,Al 7075,1,5843.59,16.42
+Rocker_28_20_L,jaw,Al 6061,1,4713.25,12.726
+Link_76_center_to_center_L,link,Al 6061,1,3190.73,8.615
+Pin_D5_crosshead_L,link,Acier,1,218.16,2.0
+Pin_D5_rocker_L,link,Acier,1,218.16,1.8
+Rocker_cross_pin_D3_L,jaw,Acier,1,90.67,0.8
+Fin_Ray_Narrow_L,finger,TPU 95A,1,46443.38,56.196
+Shoe_Narrow_L,jaw,PA-CF,1,4835.56,5.609
+M3_root_Narrow_15_L,jaw,Acier,1,309.05,2.3
+M3_locknut_Narrow_15_L,jaw,Acier,1,47.91,0.4
+M3_root_Narrow_27_L,jaw,Acier,1,309.05,2.3
+M3_locknut_Narrow_27_L,jaw,Acier,1,47.91,0.4
+Shoe_cross_pin_Narrow_L,jaw,Acier,1,87.88,0.75
+Fin_Ray_Wide_L,finger,TPU 95A,1,45804.77,55.424
+Shoe_Wide_L,jaw,PA-CF,1,4666.51,5.413
+M3_root_Wide_15_L,jaw,Acier,1,309.05,2.3
+M3_locknut_Wide_15_L,jaw,Acier,1,47.91,0.4
+M3_root_Wide_27_L,jaw,Acier,1,309.05,2.3
+M3_locknut_Wide_27_L,jaw,Acier,1,47.91,0.4
+Shoe_cross_pin_Wide_L,jaw,Acier,1,87.88,0.75
+Wiring_switches_guard_small_fasteners_reserve,reserve,mass allowance,1,,34.0

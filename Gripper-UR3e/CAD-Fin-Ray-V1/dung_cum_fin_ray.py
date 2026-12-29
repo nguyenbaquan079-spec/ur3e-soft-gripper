@@ -584,19 +584,25 @@ def output_files(out, fixed, digits, summary):
     cq.exporters.export(tube(4.7, 3.07, shim_height), str(custom / "Dem-chan-dong-thu-khong-tai.step"))
     selected = {
         "Adapter_ISO9409_50_4_M6": "Mat-bich-UR3e",
+        "Post_R": "Tru-mat-bich",
+        "Cleat_Front_+22": "Ke-ma-khung",
         "Motor_and_guide_plate_4mm": "Tam-ga-motor",
         "Cheek_Front_2p6mm": "Ma-khung",
-        "Fin_Ray_Narrow_R": "Layout-ngon-hep",
         "Axle_D10_7075_R": "Truc-ham",
-        "Rocker_28_20_R": "Tay-don",
+        "Rocker_28_20_R": "Tay-don-phai",
+        "Rocker_28_20_L": "Tay-don-trai",
         "Link_76_center_to_center_R": "Thanh-truyen-76",
         "Crosshead_split_pin_guided": "Con-truot",
         "Screw_bearing_cartridge": "Cum-ga-o-truc-vit",
+        "Screw_TR8x2_smooth_journal_and_major_envelope": "Vit-me-TR8x2-hinh-bao",
+        "Nut_TR8x2_11mm": "Dai-oc-TR8x2-hinh-bao",
+        "Guide_stop_open_+24": "Chan-mo",
+        "Guide_stop_close_+24": "Chan-dong",
     }
     local_shapes = {"Truc-ham": hinge_shaft(), "Thanh-truyen-76": link_blank(LINK, 5, 4),
                     "Con-truot": next(p.shape for p in carriage(0) if p.name == "Crosshead_split_pin_guided")}
     for p in assembly_parts(fixed, digits, 0):
-        if p.name in selected and p.group != "finger":
+        if p.name in selected:
             tag = selected[p.name]
             cq.exporters.export(local_shapes.get(tag, p.shape), str(custom / f"{tag}.step"))
     model = assembly_parts(fixed, digits, CLOSE)
